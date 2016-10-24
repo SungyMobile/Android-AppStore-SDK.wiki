@@ -3,9 +3,9 @@ Android版AppStore SDK是将AppStore集成到Android应用的最简便方法。
 
 ## Android Studio接入方式
 ### 接入方式一
-1. 导入以下aar到项目libs中
+1. 复制以下aar到项目的libs目录下
 
-        gomo_app_store.aar
+        gomo_appstore.aar
 
 2. 修改module下的build.gradle文件
 
@@ -13,6 +13,16 @@ Android版AppStore SDK是将AppStore集成到Android应用的最简便方法。
         android {
             ...
         }
+
+        // 需要添加以下代码
+        repositories {
+            flatDir {
+                dirs 'libs'
+            }
+        }
+
         dependencies {
             ...
+            // 需要添加以下代码
+            compile(name:'gomo_appstore', ext:'aar')
         }
