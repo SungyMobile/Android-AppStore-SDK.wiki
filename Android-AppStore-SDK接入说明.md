@@ -2,7 +2,6 @@
 Android版AppStore SDK是将AppStore集成到Android应用的最简便方法。
 
 ## Android Studio接入方式
-### 接入方式一
 1. 复制以下aar到项目的libs目录下
 
         gomo_appstore.aar
@@ -10,6 +9,7 @@ Android版AppStore SDK是将AppStore集成到Android应用的最简便方法。
 2. 修改module下的build.gradle文件
 
         apply plugin: 'com.android.application'
+        
         android {
             ...
         }
@@ -26,3 +26,57 @@ Android版AppStore SDK是将AppStore集成到Android应用的最简便方法。
             // 需要添加以下代码
             compile(name:'gomo_appstore', ext:'aar')
         }
+
+3. 点击Sync Now完成同步
+
+## Eclipse接入方式
+1. 复制以下jar到项目的libs目录下
+
+        gomo_appstore.jar
+
+2. 修改AndroidManifest.xml文件
+
+* 添加SDK所需的相关权限
+
+        <uses-permission android:name="android.permission.INTERNET" />
+        <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+        <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+        <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+
+* 添加Activity、BroadcastReceiver等组件
+
+        <!--************************ Gomo AppStore BEGIN ************************-->
+        <activity
+            android:name=".module.main.AppStoreMainActivity"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".module.utils.url.AdUrlPreParseLoadingActivity"
+            android:screenOrientation="portrait"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+        <activity
+            android:name=".module.main.h5game.H5GamePlayActivity"
+            android:theme="@android:style/Theme.NoTitleBar.Fullscreen" />
+        <receiver android:name=".module.statistics.AppBroadcastReceiver">
+            <intent-filter>
+                <action android:name="android.intent.action.PACKAGE_ADDED" />
+                <action android:name="android.intent.action.PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.PACKAGE_REMOVED" />
+                <data android:scheme="package" />
+            </intent-filter>
+        </receiver>
+        <provider
+            android:name="com.gau.go.gostaticsdk.StaticDataContentProvider"
+            android:authorities="${static_provider_authorities}" />
+        <!--************************* Gomo AppStore END *************************-->
+
+5. 拷贝res资源到对应的目录下
+
+## 第三方平台接入
+#### Facebook SDK
+
+SDK支持Facebook广告，建议开发者接入，丰富广告样式，提高收益。
+
+Facebook SDK下载地址：https://developers.facebook.com/docs/android?locale=zh_CN
+
+## SDK初始化
