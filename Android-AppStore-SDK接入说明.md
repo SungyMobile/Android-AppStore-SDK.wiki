@@ -47,17 +47,17 @@ Android版AppStore SDK是将AppStore集成到Android应用的最简便方法。
 
         <!--************************ Gomo AppStore BEGIN ************************-->
         <activity
-            android:name=".module.main.AppStoreMainActivity"
+            android:name="com.gomo.commerce.appstore.module.main.AppStoreMainActivity"
             android:launchMode="singleTask"
             android:screenOrientation="portrait" />
         <activity
-            android:name=".module.utils.url.AdUrlPreParseLoadingActivity"
+            android:name="com.gomo.commerce.appstore.module.utils.url.AdUrlPreParseLoadingActivity"
             android:screenOrientation="portrait"
             android:theme="@android:style/Theme.Translucent.NoTitleBar" />
         <activity
-            android:name=".module.main.h5game.H5GamePlayActivity"
+            android:name="com.gomo.commerce.appstore.module.main.h5game.H5GamePlayActivity"
             android:theme="@android:style/Theme.NoTitleBar.Fullscreen" />
-        <receiver android:name=".module.statistics.AppBroadcastReceiver">
+        <receiver android:name="com.gomo.commerce.appstore.module.statistics.AppBroadcastReceiver">
             <intent-filter>
                 <action android:name="android.intent.action.PACKAGE_ADDED" />
                 <action android:name="android.intent.action.PACKAGE_REPLACED" />
@@ -80,3 +80,11 @@ SDK支持Facebook广告，建议开发者接入，丰富广告样式，提高收
 Facebook SDK下载地址：https://developers.facebook.com/docs/android?locale=zh_CN
 
 ## SDK初始化
+建议开发者在Application中初始化SDK，实例如下：
+        
+        // ProductKey和AccessKey请从后台中获取
+        GomoAppStoreParams params = new GomoAppStoreParams("YOUR_PRODUCT_KEY", "YOUR_ACCESS_KEY");
+        GomoAppStoreAPI.initSDK(getApplicationContext(), params);
+
+## 数据提前加载
+为了让用户进入
