@@ -87,4 +87,15 @@ Facebook SDK下载地址：https://developers.facebook.com/docs/android?locale=z
         GomoAppStoreAPI.initSDK(getApplicationContext(), params);
 
 ## 数据提前加载
-为了让用户进入
+数据提前加载是为了让用户进入AppStore即能快速看见有效的广告数据，减少用户等待的时间，这样能有效提高用户体验。
+
+建议开发者在app启动时、AppStore的入口页面都进行数据的提前加载。
+
+        GomoAppStoreAPI.preloadData(this);
+
+## 进入AppStore
+调用以下代码即能跳转至AppStore主页面，但注意必须先初始化SDK，否则不会执行跳转动作。
+
+        GomoAppStoreAPI.openAppStore(this);
+
+## 接入完成
