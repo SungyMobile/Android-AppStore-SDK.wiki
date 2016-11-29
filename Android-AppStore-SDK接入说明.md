@@ -67,10 +67,10 @@ Android版AppStore SDK是将AppStore集成到Android应用的最简便方法。
         </receiver>
         <provider
             android:name="com.gau.go.gostaticsdk.StaticDataContentProvider"
-            android:authorities="${static_provider_authorities}" />
+            android:authorities="命名规则：包名.gomo" />
         <!--************************* Gomo AppStore END *************************-->
 
-5. 拷贝res资源到对应的目录下
+3. 拷贝res资源到对应的目录下
 
 ## 第三方平台接入
 #### Facebook SDK
@@ -97,5 +97,20 @@ Facebook SDK下载地址：https://developers.facebook.com/docs/android?locale=z
 调用以下代码即能跳转至AppStore主页面，但注意必须先初始化SDK，否则不会执行跳转动作。
 
         GomoAppStoreAPI.openAppStore(this);
+
+## 混淆
+
+        -keep class com.gomo.commerce.appstore.** { *; }
+
+## 重要的类和接口
+#### GomoAppStoreAPI
+1. initSDK()      初始化SDK
+2. preloadData()  加载页面数据
+3. openAppStore() 打开应用商店
+
+## 注意事项
+1. 您只需要在第一次启动App的时候进行初始化，所以建议您在Application中调用初始化接口
+2. 因为国内的广告Offer较少，所以建议在VPN环境下进行测试；
+3. 为了丰富广告样式，提高收益，建议开发者接入Facebook SDK；
 
 ## 接入完成
